@@ -1,0 +1,92 @@
+{
+  "source": "Common Paper (https://github.com/CommonPaper)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "templates_directory": "templates",
+  "templates": [
+    {
+      "name": "Mutual Non-Disclosure Agreement (Standard Terms)",
+      "description": "Standard terms for a mutual NDA, letting each party disclose confidential information for a stated purpose. Covers permitted use and protection of confidential information, exclusions, compelled disclosure, return or destruction of materials, and term. Used together with the Mutual NDA cover page.",
+      "filename": "mutual-nda.md",
+      "source_repo": "CommonPaper/Mutual-NDA",
+      "source_url": "https://github.com/CommonPaper/Mutual-NDA/blob/main/Mutual-NDA.md"
+    },
+    {
+      "name": "Mutual Non-Disclosure Agreement (Cover Page)",
+      "description": "Fill-in cover page that completes a Mutual NDA by naming the parties, the purpose of the disclosure, the confidentiality period, governing law and signature blocks. Incorporates the Mutual NDA standard terms by reference.",
+      "filename": "mutual-nda-coverpage.md",
+      "source_repo": "CommonPaper/Mutual-NDA",
+      "source_url": "https://github.com/CommonPaper/Mutual-NDA/blob/main/Mutual-NDA-coverpage.md"
+    },
+    {
+      "name": "Cloud Service Agreement",
+      "description": "Standard terms for selling access to a hosted or SaaS product. Covers access and use rights, support, customer data and security, fees and payment, warranties, indemnities, limitations of liability, term and termination. Designed to be paired with an order form cover page.",
+      "filename": "cloud-service-agreement.md",
+      "source_repo": "CommonPaper/CSA",
+      "source_url": "https://github.com/CommonPaper/CSA/blob/main/CSA.md"
+    },
+    {
+      "name": "Software License Agreement",
+      "description": "Standard terms for licensing software that a customer installs and runs on its own systems. Covers the license grant and permitted uses, deployment and user accounts, maintenance, fees, intellectual property, warranties, indemnities and liability limits.",
+      "filename": "software-license-agreement.md",
+      "source_repo": "CommonPaper/Software-License-Agreement",
+      "source_url": "https://github.com/CommonPaper/Software-License-Agreement/blob/main/Software-License-Agreement.md"
+    },
+    {
+      "name": "Professional Services Agreement",
+      "description": "Standard terms for engagements delivered through statements of work: how SOWs and change orders are agreed, cooperation and customer policies, deliverables and ownership, fees and expenses, personnel, warranties, indemnities and liability.",
+      "filename": "professional-services-agreement.md",
+      "source_repo": "CommonPaper/PSA",
+      "source_url": "https://github.com/CommonPaper/PSA/blob/main/psa.md"
+    },
+    {
+      "name": "Data Processing Agreement",
+      "description": "Data protection addendum setting out the controller, processor and subprocessor relationship for customer personal data. Covers processing instructions, subprocessors, data subject rights, security measures, breach notification, audits and international transfers under GDPR and similar laws.",
+      "filename": "data-processing-agreement.md",
+      "source_repo": "CommonPaper/DPA",
+      "source_url": "https://github.com/CommonPaper/DPA/blob/main/DPA.md"
+    },
+    {
+      "name": "Business Associate Agreement",
+      "description": "HIPAA business associate addendum for a vendor that handles protected health information on a covered entity's behalf. Covers permitted uses and disclosures of PHI, safeguards and security programs, subcontractors, breach reporting, individual rights and return or destruction of PHI on termination.",
+      "filename": "business-associate-agreement.md",
+      "source_repo": "CommonPaper/BAA",
+      "source_url": "https://github.com/CommonPaper/BAA/blob/main/BAA.md"
+    },
+    {
+      "name": "Service Level Agreement",
+      "description": "Service level addendum for a cloud service, defining target uptime, how availability and downtime minutes are calculated, excluded maintenance windows, support response times and service credits as the remedy for missed targets.",
+      "filename": "service-level-agreement.md",
+      "source_repo": "CommonPaper/SLA",
+      "source_url": "https://github.com/CommonPaper/SLA/blob/main/sla.md"
+    },
+    {
+      "name": "AI Addendum",
+      "description": "Addendum that layers AI-specific terms onto an existing agreement. Covers use of AI services, input and output rights and restrictions, whether customer data may be used to train models, training restrictions, accuracy disclaimers and human oversight obligations.",
+      "filename": "ai-addendum.md",
+      "source_repo": "CommonPaper/AI-Addendum",
+      "source_url": "https://github.com/CommonPaper/AI-Addendum/blob/main/AI-Addendum.md"
+    },
+    {
+      "name": "Pilot Agreement",
+      "description": "Short-term agreement letting a prospective customer evaluate a product before committing to a full commercial contract. Covers the pilot period and evaluation purposes, access and licensing, feedback, confidentiality, limited warranties and easy termination.",
+      "filename": "pilot-agreement.md",
+      "source_repo": "CommonPaper/Pilot-Agreement",
+      "source_url": "https://github.com/CommonPaper/Pilot-Agreement/blob/main/Pilot-Agreement.md"
+    },
+    {
+      "name": "Design Partner Agreement",
+      "description": "Agreement for an early-access design partner program. Covers early product access for internal business use, the partner's feedback and participation obligations, ownership of product improvements, confidentiality, publicity and program term.",
+      "filename": "design-partner-agreement.md",
+      "source_repo": "CommonPaper/Design-Partner-Agreement",
+      "source_url": "https://github.com/CommonPaper/Design-Partner-Agreement/blob/main/design-partner-agreement.md"
+    },
+    {
+      "name": "Partnership Agreement",
+      "description": "Agreement for a commercial partnership such as a reseller, referral or co-marketing arrangement. Covers each party's obligations as set on the cover page, payment and taxes, feedback, trademark and marketing rights, confidentiality, liability and term.",
+      "filename": "partnership-agreement.md",
+      "source_repo": "CommonPaper/Partnership-Agreement",
+      "source_url": "https://github.com/CommonPaper/Partnership-Agreement/blob/main/Partnership-Agreement.md"
+    }
+  ]
+}
