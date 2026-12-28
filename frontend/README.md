@@ -50,6 +50,34 @@ app shows a warning banner instead of quietly producing a half-filled NDA.
 Values the user supplied are highlighted on screen and print as ordinary text.
 Fields left blank print as bracketed blanks to complete by hand.
 
+## Tests
+
+```bash
+npm test            # once
+npm run test:watch  # while working
+npm run typecheck
+```
+
+[Vitest](https://vitest.dev). 51 tests, about two seconds. The suite runs
+against the **real templates** in `templates/` rather than fixtures: the fill
+rules are anchored to the templates' exact wording, so a test against a copy
+would keep passing after the templates had changed underneath it.
+
+| File | Covers |
+| --- | --- |
+| `src/lib/fill.test.ts` | Every anchor resolves, no placeholder survives, a missing anchor warns, user input stays inert, each either/or choice, the standard terms read as an agreement. |
+| `src/lib/mnda.test.ts` | Date and year formatting, term descriptions, required-field reporting, defaults. |
+| `src/lib/markdown.test.ts` | Task boxes render as glyphs, tables and inline HTML survive. |
+| `src/lib/templates.test.ts` | The templates are found and still carry the anchors `fill.ts` needs. |
+| `src/components/NdaForm.test.tsx` | Year fields, term choices, form wiring, hint association. |
+
+Each bug found in review has a named regression test. All of them were checked
+by reverting the fix and confirming the suite fails — a test that cannot fail
+is not protection.
+
+`.github/workflows/ci.yml` runs typecheck, tests and build on every pull
+request, on Node 18.18 (the lowest supported) and 22.
+
 ## Download
 
 "Download PDF" calls `window.print()`. The print stylesheet in
