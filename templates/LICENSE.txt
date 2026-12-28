@@ -1,0 +1,41 @@
+Licensing notice for the contents of this directory
+===================================================
+
+Every file in this "templates" directory is a legal agreement template
+published by Common Paper (https://github.com/CommonPaper) and is made
+available under the Creative Commons Attribution 4.0 International
+license (CC BY 4.0).
+
+    License:  CC BY 4.0
+    Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+    Summary:   https://creativecommons.org/licenses/by/4.0/
+
+Attribution
+-----------
+
+The templates in this directory are (C) Common Paper, Inc., licensed
+under CC BY 4.0. They were retrieved from the public Common Paper
+repositories at https://github.com/CommonPaper. The per-file source
+repository and URL for each template are recorded in catalog.json in
+the root of this project.
+
+Under CC BY 4.0 you are free to share and adapt this material for any
+purpose, including commercially, provided you give appropriate credit,
+link to the license, and indicate if changes were made. Any document
+generated from these templates must carry the same attribution.
+
+Note on modifications
+---------------------
+
+Files in this directory are unmodified copies of the upstream Common
+Paper markdown sources, except that some have been renamed for
+consistency within this project. Documents produced by Prelegal from
+these templates are adaptations and must be marked as changed when
+redistributed.
+
+Scope
+-----
+
+This notice applies only to the contents of this "templates" directory.
+The rest of this project is covered by the LICENSE file in the project
+root.
