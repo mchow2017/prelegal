@@ -1,0 +1,464 @@
+/*
+ * Two layers of styling:
+ *   1. The application chrome (header, form, panes) -- screen only.
+ *   2. The document itself, styled to read like an agreement both on screen
+ *      and on paper. "Download PDF" is the browser's own print-to-PDF, so the
+ *      print rules below are the file the user ends up with.
+ */
+
+:root {
+  --ink: #16181d;
+  --ink-muted: #5c6370;
+  --line: #dcdfe5;
+  --line-strong: #b9bfc9;
+  --surface: #ffffff;
+  --surface-sunken: #f5f6f8;
+  --accent: #1f4ed8;
+  --accent-dark: #173bab;
+  --filled: #fff3c4;
+  --warning-bg: #fff4e5;
+  --warning-ink: #8a4b00;
+  --document-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- chrome */
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.app-header__titles h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.app-header__titles p {
+  margin: 2px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.app-header__titles a {
+  color: var(--accent);
+}
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.missing {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--ink-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.download {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.download:hover {
+  background: var(--accent-dark);
+}
+
+.download:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+.warning {
+  margin: 0;
+  padding: 10px 24px;
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  align-items: start;
+  gap: 24px;
+  padding: 24px;
+}
+
+@media (max-width: 900px) {
+  .panes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pane--form {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+/* Stacked on narrow screens, a sticky pane would become a nested scroll box. */
+@media (max-width: 900px) {
+  .pane--form {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+/* ------------------------------------------------------------------ form */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.field-group legend {
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.field + .field,
+.field-row + .field,
+.field + .field-row {
+  margin-top: 14px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field > label,
+.field .label-text {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.hint {
+  margin: 2px 0 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.field input[type="text"],
+.field input[type="date"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.choice input[type="radio"] {
+  margin: 0;
+  flex: none;
+}
+
+.inline-number {
+  width: 4.5em;
+  margin: 0 4px;
+  padding: 3px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.inline-number:disabled {
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+}
+
+/* -------------------------------------------------------------- document */
+
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.document-page {
+  padding: 56px 64px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgb(22 24 29 / 8%);
+  font-family: var(--document-font);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.document-page h1 {
+  margin: 0 0 24px;
+  font-size: 26px;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.document-page h2 {
+  margin: 28px 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.document-page h3 {
+  margin: 24px 0 6px;
+  font-size: 17px;
+}
+
+.document-page p {
+  margin: 0 0 12px;
+  text-align: justify;
+}
+
+.document-page a {
+  color: inherit;
+}
+
+/* The templates use <label> for the grey guidance under each heading. */
+.document-page label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-muted);
+  font-family: var(--ui-font);
+  font-size: 12px;
+}
+
+.document-page ul {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.document-page li {
+  margin-bottom: 6px;
+}
+
+/* GFM task lists: the cover page's either/or choices. Wrapped lines hang
+   under the option text rather than under the box. */
+.document-page li:has(.checkbox) {
+  list-style: none;
+  margin-left: -22px;
+  padding-left: 1.7em;
+  text-indent: -1.7em;
+}
+
+/*
+ * markdown.ts renders task-list boxes as glyphs rather than the disabled
+ * <input> marked emits by default: those print grey-on-grey in Chrome, and
+ * styling them needs ::after, which Firefox will not render on a form control.
+ */
+.document-page .checkbox {
+  margin-right: 0.45em;
+  font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2",
+    var(--document-font);
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.document-page ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.document-page ol > li {
+  margin-bottom: 14px;
+  text-align: justify;
+}
+
+.document-page table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.document-page th,
+.document-page td {
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  vertical-align: top;
+}
+
+.document-page th {
+  background: var(--surface-sunken);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* Signature cells need room to sign in. */
+.document-page tbody tr td {
+  height: 44px;
+}
+
+/* Values the user supplied, and the gaps they have not. */
+.filled-value {
+  padding: 0 2px;
+  background: var(--filled);
+  border-radius: 2px;
+}
+
+.pending-value {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* ----------------------------------------------------------------- print */
+
+@page {
+  size: letter;
+  margin: 0.75in;
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  .app-header,
+  .warning,
+  .pane--form {
+    display: none !important;
+  }
+
+  .panes {
+    display: block;
+    padding: 0;
+  }
+
+  .document {
+    display: block;
+  }
+
+  .document-page {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .document-page--break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .document-page h1 {
+    font-size: 18pt;
+  }
+
+  .document-page h3 {
+    font-size: 12pt;
+  }
+
+  /* Keep a heading with the text it introduces. */
+  .document-page h2,
+  .document-page h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .document-page li,
+  .document-page tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Supplied values should read as part of the agreement on paper, not as
+     highlighted form fields. */
+  .filled-value {
+    background: transparent;
+    padding: 0;
+  }
+
+  .pending-value {
+    color: #000;
+    font-style: normal;
+  }
+}
